@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Edit, organize, compress and export PDFs directly in your browser.">
+  <title>My-PDF-Editor</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./"><span class="logo"><i class="bi bi-file-earmark-text" aria-hidden="true"></i></span> My-PDF-Editor</a>
+    <details class="tools-menu" id="toolsMenu">
+      <summary>PDF tools <i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+      <div class="menu-panel">
+        <section aria-labelledby="menuEdit">
+          <h2 id="menuEdit">Edit PDF</h2>
+          <button type="button" data-destination="edit" data-edit-tool="text"><i class="bi bi-fonts" aria-hidden="true"></i> Add text</button>
+          <button type="button" data-destination="edit" data-edit-tool="check"><i class="bi bi-check2" aria-hidden="true"></i> Add checkmark</button>
+          <button type="button" data-destination="edit" data-edit-tool="ink"><i class="bi bi-pen" aria-hidden="true"></i> Draw or sign</button>
+          <button type="button" data-destination="edit" data-edit-tool="highlight"><i class="bi bi-highlighter" aria-hidden="true"></i> Highlight</button>
+          <button type="button" data-destination="edit" data-edit-tool="note"><i class="bi bi-chat-left-text" aria-hidden="true"></i> Add comment</button>
+          <button type="button" data-destination="edit" data-edit-tool="replace"><i class="bi bi-input-cursor-text" aria-hidden="true"></i> Replace text</button>
+          <button type="button" data-destination="edit" data-edit-action="numbers"><i class="bi bi-list-ol" aria-hidden="true"></i> Add page numbers</button>
+          <button type="button" data-destination="edit" data-edit-action="ocr"><i class="bi bi-upc-scan" aria-hidden="true"></i> Recognize text</button>
+        </section>
+        <section aria-labelledby="menuOther">
+          <h2 id="menuOther">Manage PDFs</h2>
+          <button type="button" data-destination="organize"><i class="bi bi-grid" aria-hidden="true"></i> Organize pages</button>
+          <button type="button" data-destination="compress"><i class="bi bi-file-zip" aria-hidden="true"></i> Compress PDF</button>
+          <button type="button" data-destination="export"><i class="bi bi-images" aria-hidden="true"></i> Export images</button>
+        </section>
+      </div>
+    </details>
+  </div>
+</header>
+<main>
+  <section id="welcome" class="welcome" aria-labelledby="welcomeHeading">
+    <h1 id="welcomeHeading">Everyday PDF tools</h1>
+    <p class="intro">Edit documents, rearrange pages, shrink files, or export pages as images.</p>
+    <div id="drop" class="drop">
+      <div class="file-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></div>
+      <div class="drop-copy">
+        <h2 id="uploadHeading" aria-live="polite">Open a PDF</h2>
+        <p>Drag and drop a PDF here or browse your device.</p>
+      </div>
+      <button class="primary upload" id="upload"><i class="bi bi-upload" aria-hidden="true"></i> Choose PDF</button>
+    </div>
+    <p class="privacy"><i class="bi bi-shield-check" aria-hidden="true"></i> Files stay on your device.</p>
+    <section class="catalog" aria-labelledby="catalogHeading">
+      <h2 id="catalogHeading">Choose a tool</h2>
+      <div class="tool-cards">
+        <button class="tool-card" type="button" data-destination="edit" aria-pressed="false"><span class="card-icon"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><strong>Edit PDF</strong><span>Add text, highlight, comment, or sign.</span></button>
+        <button class="tool-card" type="button" data-destination="organize" aria-pressed="false"><span class="card-icon"><i class="bi bi-grid" aria-hidden="true"></i></span><strong>Organize pages</strong><span>Merge, split, rotate, or reorder pages.</span></button>
+        <button class="tool-card" type="button" data-destination="compress" aria-pressed="false"><span class="card-icon"><i class="bi bi-file-zip" aria-hidden="true"></i></span><strong>Compress PDF</strong><span>Reduce the size of a PDF.</span></button>
+        <button class="tool-card" type="button" data-destination="export" aria-pressed="false"><span class="card-icon"><i class="bi bi-images" aria-hidden="true"></i></span><strong>Export images</strong><span>Save pages as PNG or JPEG.</span></button>
+      </div>
+    </section>
+  </section>
+  <input type="file" accept=".pdf,application/pdf" id="input" hidden>
+  <input type="file" accept=".pdf,application/pdf" id="mergeInput" multiple hidden>
+  <section id="workspace" hidden>
+    <header class="document">
+      <div class="document-title">
+        <span class="document-icon"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></span>
+        <div><h1 id="filename"></h1><p id="documentMeta"></p></div>
+      </div>
+      <div class="actions">
+        <button id="open"><i class="bi bi-folder2-open" aria-hidden="true"></i> Open PDF</button>
+        <button id="undo" disabled><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Undo</button>
+        <button class="primary" id="save"><i class="bi bi-download" aria-hidden="true"></i> Save PDF</button>
+      </div>
+    </header>
+    <aside id="workspaceTools">
+      <nav id="tabs" aria-label="Workspace tools">
+        <button type="button" data-tab="edit" aria-pressed="true"><i class="bi bi-pencil-square" aria-hidden="true"></i> Edit PDF</button>
+        <button type="button" data-tab="organize" aria-pressed="false"><i class="bi bi-grid" aria-hidden="true"></i> Organize</button>
+        <button type="button" data-tab="compress" aria-pressed="false"><i class="bi bi-file-zip" aria-hidden="true"></i> Compress</button>
+        <button type="button" data-tab="export" aria-pressed="false"><i class="bi bi-images" aria-hidden="true"></i> Export images</button>
+      </nav>
+    </aside>
+    <div class="workspace-content">
+    <section class="panel" id="edit" aria-labelledby="editHeading">
+      <div class="editor-controls">
+        <h2 id="editHeading">Edit PDF</h2>
+        <div class="toolbar tool-options">
+          <label>Editing tool
+            <select id="tools">
+              <option value="text">Add text</option>
+              <option value="check">Add checkmark</option>
+              <option value="ink">Draw or sign</option>
+              <option value="highlight">Highlight</option>
+              <option value="note">Add comment</option>
+              <option value="replace">Replace text</option>
+            </select>
+          </label>
+          <label id="sizeField">Size <input id="size" type="number" min="6" max="120" value="16"></label>
+          <button id="numbers"><i class="bi bi-list-ol" aria-hidden="true"></i> Page numbers</button>
+          <button id="ocr"><i class="bi bi-upc-scan" aria-hidden="true"></i> Recognize text</button>
+        </div>
+      </div>
+      <div class="viewer-controls">
+        <p id="hint" aria-live="polite"></p>
+        <div class="pager"><button id="prev">Previous</button><span id="pageLabel"></span><button id="next">Next</button></div>
+      </div>
+      <div id="viewer"><div id="sheet"><canvas id="page"></canvas><canvas id="overlay"></canvas></div></div>
+    </section>
+    <section class="panel" id="organize" aria-labelledby="organizeHeading" hidden>
+      <header class="panel-heading">
+        <h2 id="organizeHeading">Organize pages</h2>
+        <div class="actions">
+          <button id="merge"><i class="bi bi-files" aria-hidden="true"></i> Merge PDFs</button>
+          <button id="split" title="Download each page as a separate PDF"><i class="bi bi-scissors" aria-hidden="true"></i> Split PDF</button>
+        </div>
+      </header>
+      <div class="organizer-controls">
+        <div class="selection-bar">
+          <div class="segmented" id="modes" role="group" aria-label="Organize mode">
+            <button type="button" data-mode="batch" aria-pressed="true"><i class="bi bi-check2-square" aria-hidden="true"></i> Batch edit</button>
+            <button type="button" data-mode="order" aria-pressed="false"><i class="bi bi-list-ol" aria-hidden="true"></i> Reorder</button>
+          </div>
+          <form id="rangeForm" class="range-form">
+            <label for="range">Page range</label>
+            <input id="range" placeholder="2–5, 8" size="9">
+            <button type="submit">Select range</button>
+          </form>
+        </div>
+        <div class="selection-bar selection-actions">
+          <div class="actions">
+            <span id="count" aria-live="polite"></span>
+            <button id="all" class="quiet">Select all</button>
+            <button id="clear" class="quiet">Clear selection</button>
+          </div>
+          <div class="actions" id="batch" role="group" aria-label="Actions for selected pages">
+            <button id="left" data-selection><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Rotate left</button>
+            <button id="right" data-selection><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Rotate right</button>
+            <button id="extract" data-selection><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Extract</button>
+            <button id="remove" class="danger" data-selection><i class="bi bi-trash3" aria-hidden="true"></i> Delete</button>
+          </div>
+          <div class="actions" id="ordering" hidden>
+            <button id="reorder" class="primary" data-selection><i class="bi bi-list-ol" aria-hidden="true"></i> Apply order</button>
+          </div>
+        </div>
+      </div>
+      <div class="page-board">
+        <p id="selectionHint">Select page thumbnails to apply an action to all of them.</p>
+        <div id="grid" role="group" aria-label="PDF page thumbnails"></div>
+      </div>
+    </section>
+    <section class="panel settings" id="compress" aria-labelledby="compressHeading" hidden>
+      <h2 id="compressHeading">Compress PDF</h2>
+      <label>Compression level <select id="level"><option value="lossless">Lossless · preserve text and links</option><option value="balanced">Balanced · 144 DPI</option><option value="maximum">Maximum · 96 DPI</option></select></label>
+      <p id="compressHint">Lossless compression keeps the document searchable and editable.</p>
+      <button id="compressGo" class="primary"><i class="bi bi-download" aria-hidden="true"></i> Download compressed PDF</button>
+    </section>
+    <section class="panel settings" id="export" aria-labelledby="exportHeading" hidden>
+      <h2 id="exportHeading">Export images</h2>
+      <label>Format <select id="format"><option>PNG</option><option>JPEG</option></select></label>
+      <label>Resolution <select id="dpi"><option>96</option><option selected>144</option><option>216</option></select> DPI</label>
+      <label>Pages <input id="exportRange" placeholder="All pages"></label>
+      <button id="exportGo" class="primary"><i class="bi bi-download" aria-hidden="true"></i> Download images</button>
+    </section>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="promptTitle"></h2><label id="promptLabel" for="promptValue"></label><input id="promptValue" maxlength="400"><div class="actions"><button value="cancel">Cancel</button><button value="ok" class="primary">Apply</button></div></form></dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
